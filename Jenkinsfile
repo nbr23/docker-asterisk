@@ -32,5 +32,11 @@ pipeline {
                     '''
             }
         }
+        stage('Sync github repo') {
+            when { branch 'master' }
+            steps {
+                syncRemoteBranch('git@github.com:nbr23/docker-asterisk.git', 'master')
+            }
+        }
     }
 }
