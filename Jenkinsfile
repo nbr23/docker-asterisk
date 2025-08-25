@@ -27,7 +27,7 @@ pipeline {
                 sh '''
                     TIMESTAMP=$(date +%Y%m%d-%H%M%S)
                     BUILDER=`docker buildx create --use`
-                    docker buildx build --platform linux/arm64,linux/amd64 -t nbr23/asterisk:latest -t nbr23/asterisk:$TIMESTAMP --push .
+                    docker buildx build --platform linux/arm64 -t nbr23/asterisk:latest -t nbr23/asterisk:$TIMESTAMP --push .
                     docker buildx rm $BUILDER
                     '''
             }
