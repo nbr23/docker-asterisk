@@ -7,14 +7,11 @@ pipeline {
     }
 
     stages {
-
-
         stage('Checkout'){
             steps {
                 checkout scm
             }
         }
-
         stage('Dockerhub login') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DOCKERHUB_CREDENTIALS_USR', passwordVariable: 'DOCKERHUB_CREDENTIALS_PSW')]) {
